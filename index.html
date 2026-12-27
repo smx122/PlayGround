@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e15">
+  <title>Proxy Republic: Glasshouse Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Proxy Republic home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>PROXY<span class="brand-light">REPUBLIC</span></span>
+      </a>
+      <div class="top-center"><span class="live-dot"></span> FIELD NETWORK <span class="top-divider">/</span> <span class="muted">NIGHT SHIFT 08</span></div>
+      <button id="soundBtn" class="icon-button" aria-label="Toggle sound effects" title="Toggle sound effects">♫ <span>SOUND</span></button>
+    </header>
+
+    <main>
+      <section class="mission-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> OPERATION 04 <span class="eyebrow-sep">•</span> NEW CHALLENGE</div>
+          <h1>GLASSHOUSE <span>PROTOCOL</span></h1>
+          <p class="mission-sub">One clean breach. Two ways out. Don’t let the city see you.</p>
+        </div>
+        <div class="mission-tag"><span class="tag-icon">◈</span><div><b>VITRINE DISTRICT</b><small>REPUBLIC ARCHIVE // 02:14 AM</small></div></div>
+      </section>
+
+      <section class="game-layout" aria-label="Stealth game">
+        <aside class="panel mission-panel">
+          <div class="panel-label">MISSION BRIEF <span>04-A</span></div>
+          <div class="brief-icon">⌁</div>
+          <h2>Mirror their<br>own signal.</h2>
+          <p class="brief-copy">The Archive keeps a copy of every citizen. Pull the ledger, then reach the service lift before the night audit.</p>
+          <div class="objective-list">
+            <div id="objectiveData" class="objective active"><span class="objective-check">01</span><div><b>STEAL THE LEDGER</b><small>Find the archive terminal</small></div></div>
+            <div id="objectiveExit" class="objective"><span class="objective-check">02</span><div><b>REACH EXTRACTION</b><small>Return to the service lift</small></div></div>
+          </div>
+          <div class="brief-rule"></div>
+          <div class="mini-stat"><span>SECURITY POSTURE</span><b><i class="status-dot"></i> HIGH</b></div>
+          <div class="mini-stat"><span>ROUTE VARIANCE</span><b class="cyan-text">UNMAPPED</b></div>
+          <div class="mini-stat"><span>OPERATIVE</span><b>ECHO-7</b></div>
+          <div class="panel-bottom">“A system is only as honest<br>as its source.” <span>— FIELD NOTE 11</span></div>
+        </aside>
+
+        <section class="board-panel">
+          <div class="board-topline">
+            <div class="map-name"><span class="map-pin">◎</span><div><b>THE GLASSHOUSE</b><small>ARCHIVE ANNEX / LEVEL 03</small></div></div>
+            <div class="board-metrics"><div><small>TURN</small><b id="turnCount">00</b></div><div><small>TRACE</small><b id="traceCount" class="trace-safe">00%</b></div></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" aria-label="Game board. Use arrow keys or WASD to move."></canvas>
+            <div id="boardToast" class="board-toast" aria-live="polite"></div>
+            <div id="startOverlay" class="overlay-card">
+              <div class="overlay-kicker"><span class="pulse-dot"></span> SECURE CHANNEL ESTABLISHED</div>
+              <h2>THE CITY IS<br><em>LISTENING.</em></h2>
+              <p>Slip through the Archive, take the ledger, and vanish into the service lift.</p>
+              <button id="startBtn" class="primary-button">BEGIN OPERATION <span>↗</span></button>
+              <small>ARROWS / WASD TO MOVE <i>·</i> Q TO SPOOF A SIGNAL</small>
+            </div>
+            <div id="endOverlay" class="overlay-card end-overlay hidden">
+              <div id="endKicker" class="overlay-kicker"><span class="pulse-dot"></span> OPERATION STATUS</div>
+              <h2 id="endTitle">LEDGER<br><em>SECURED.</em></h2>
+              <p id="endMessage">The archive is yours.</p>
+              <button id="restartBtn" class="primary-button">RUN IT AGAIN <span>↻</span></button>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-player"></i> ECHO-7</span><span><i class="legend-guard"></i> PATROL</span><span><i class="legend-camera">◉</i> CAMERA SIGHTLINE</span><span><i class="legend-goal">◇</i> OBJECTIVE</span>
+          </div>
+        </section>
+
+        <aside class="panel intel-panel">
+          <div class="panel-label">LIVE INTEL <span class="signal-bars"><i></i><i></i><i></i></span></div>
+          <div class="intel-title">Field systems</div>
+          <div class="system-row"><div class="sys-icon cyan">⌖</div><div class="sys-copy"><b>PROXY DECOY</b><small>REMOTE SIGNAL SPOOF</small></div><span id="chargeCount" class="charge-count">02</span></div>
+          <p class="system-description">Throw a false Echo signature up to <b>4 tiles</b> away. Patrols will investigate it.</p>
+          <button id="decoyBtn" class="secondary-button" disabled><span class="button-glyph">⌁</span> DEPLOY DECOY <kbd>Q</kbd></button>
+          <div class="intel-hint">Select an open tile on the map after arming.</div>
+          <div class="brief-rule"></div>
+          <div class="intel-title sensor-title">Threat sensors <span id="sensorStatus" class="sensor-status">SCANNING</span></div>
+          <div class="sensor-item"><span class="sensor-icon camera-icon">◉</span><div><b>OPTIC ARRAY</b><small>SWEEPS EACH TURN</small></div><span class="sensor-live">LIVE</span></div>
+          <div class="sensor-item"><span class="sensor-icon guard-icon">◆</span><div><b>WARDEN PATROL</b><small>LINE OF SIGHT: 4 TILES</small></div><span class="sensor-live">LIVE</span></div>
+          <div class="brief-rule"></div>
+          <div class="feed-heading">FIELD FEED <span>LIVE</span></div>
+          <div id="feed" class="feed" aria-live="polite"><div class="feed-line"><i>02:14:08</i><span>Encrypted link secured.</span></div><div class="feed-line"><i>02:14:09</i><span>Archive perimeter mapped.</span></div></div>
+        </aside>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="controls"><span class="controls-title">FIELD CONTROLS</span><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><small>MOVE</small></span><span class="key-group"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd><small>MOVE</small></span><span class="key-group"><kbd>Q</kbd><small>SPOOF</small></span><span class="key-group"><kbd>SPACE</kbd><small>WAIT</small></span></div>
+        <div class="stealth-meter"><span>EXPOSURE</span><div class="meter-track"><i id="exposureBar"></i></div><b id="exposureLabel">LOW</b></div>
+      </footer>
+      <div class="mobile-controls" aria-label="Touch movement controls">
+        <div class="dpad"><button data-move="up" aria-label="Move up">▲</button><button data-move="left" aria-label="Move left">◀</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button></div>
+        <button id="waitBtn" class="wait-button">WAIT<br><small>1 TURN</small></button>
+      </div>
+    </main>
+    <div class="page-foot"><span>PR // CIVIC SYSTEMS DIVISION</span><span>UNAUTHORIZED ACCESS IS A PUBLIC SERVICE.</span><span>BUILD 04.12.88 <i>●</i></span></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
